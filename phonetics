@@ -1,0 +1,90 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <random>
+using namespace std;
+
+struct Item {
+    string ipa;
+    string voicing;
+    string place;
+    string manner;
+    string features;
+};
+
+vector<Item> build_bank(){
+    return {
+        {"p",   "voiceless unaspirated", "bilabial", "stop", "noncontinuant, obstruent, anterior"},
+        {"p^h", "voiceless aspirated",   "bilabial", "stop", "noncontinuant, obstruent, anterior"},
+        {"b",   "voiced",                "bilabial", "stop", "noncontinuant, obstruent, anterior"},
+        {"m",   "voiced",                "bilabial", "nasal", "noncontinuant, sonorant, anterior"},
+
+        {"t",   "voiceless unaspirated", "alveolar", "stop", "noncontinuant, obstruent, coronal, anterior"},
+        {"t^h", "voiceless aspirated",   "alveolar", "stop", "noncontinuant, obstruent, coronal, anterior"},
+        {"d",   "voiced",                "alveolar", "stop", "noncontinuant, obstruent, coronal, anterior"},
+        {"n",   "voiced",                "alveolar", "nasal", "noncontinuant, sonorant, coronal, anterior"},
+
+        {"k",   "voiceless unaspirated", "velar", "stop", "noncontinuant, obstruent"},
+        {"k^h", "voiceless aspirated",   "velar", "stop", "noncontinuant, obstruent"},
+        {"g",   "voiced",                "velar", "stop", "noncontinuant, obstruent"},
+        {"ng",  "voiced",                "velar", "nasal", "noncontinuant, sonorant"},
+
+        {"?",   "voiceless",             "glottal", "stop", "noncontinuant, obstruent"},
+
+        {"f",   "voiceless",             "labiodental", "fricative", "continuant, obstruent, anterior"},
+        {"v",   "voiced",                "labiodental", "fricative", "continuant, obstruent, anterior"},
+        {"th(three)", "voiceless",       "interdental", "fricative", "continuant, obstruent, coronal, anterior"}, 
+        {"th(they)",  "voiced",          "interdental", "fricative", "continuant, obstruent, coronal, anterior"},
+
+        {"s",   "voiceless",             "alveolar", "fricative", "continuant, obstruent, coronal, anterior, sibilant"},
+        {"z",   "voiced",                "alveolar", "fricative", "continuant, obstruent, coronal, anterior, sibilant"},
+
+        {"sh",  "voiceless",             "postalveolar", "fricative", "continuant, obstruent, coronal, sibilant"},
+        {"3",   "voiced",                "postalveolar", "fricative", "continuant, obstruent, coronal, sibilant"},
+
+        {"tsh", "voiceless",             "postalveolar", "affricate", "noncontinuant, obstruent, coronal, sibilant"},
+        {"d3",  "voiced",                "postalveolar", "affricate", "noncontinuant, obstruent, coronal, sibilant"},
+
+        {"w",   "voiced",                "labiovelar", "approximant", "continuant, sonorant"},
+        {"wh",  "voiceless",             "labiovelar", "fricative", "continuant, obstruent"},
+        {"j",   "voiced",                "palatal", "approximant", "continuant, sonorant"},
+        {"r",   "voiced",                "alveolar", "approximant", "continuant, sonorant, coronal"},
+        {"l",   "voiced",                "alveolar", "lateral approximant", "continuant, sonorant, coronal"},
+
+        {"h",   "voiceless",             "glottal", "fricative", "continuant, obstruent"}
+    };
+}
+
+int main(){
+    vector<Item> bank = build_bank();
+
+    // shuffle the items
+    random_device rd;
+    mt19937 g(rd());
+    shuffle(bank.begin(), bank.end(), g);
+
+    for(const Item& it : bank){
+        cout << "\nIPA: " << it.ipa << "\n";
+
+        string ans;
+        cout << "Voicing: ";
+        getline(cin, ans);
+
+        cout << "Place: ";
+        getline(cin, ans);
+
+        cout << "Manner: ";
+        getline(cin, ans);
+
+        cout << "Special Features: ";
+        getline(cin, ans);
+
+        cout << "Correct:\n";
+        cout << "  Voicing : " << it.voicing << "\n";
+        cout << "  Place   : " << it.place << "\n";
+        cout << "  Manner  : " << it.manner << "\n";
+        cout << "  Features: " << it.features << "\n";
+    }
+    return 0;
+}
